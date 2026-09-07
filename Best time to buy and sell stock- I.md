@@ -85,9 +85,26 @@ public:
    - Why the previous greedy tricks break down here:
      - Problem I only needed a running minimum. Problem II could greedily capture every upward move because transactions were unlimited. Problem III sits in between: you're capped at exactly two (or fewer) transactions, so you can no longer just grab every profitable wiggle — greedy capturing of every small up-move could burn through your transaction budget on tiny gains and leave you unable to capture a bigger one later. This constraint forces you into genuine dynamic programming, because the decision at each day now depends on which transaction number you're in — that's state you must track.
      - 
-   - 
+   - TBA
 
 4. How would you adapt this approach if a transaction fee were charged on every sale?
-
+   - TBA
 
 5. How would you modify this to also return which two days achieve the maximum profit, not just the profit itself?
+   - TBA
+
+
+## Pattern connection:
+- Kadane's Algorithm for Maximum Subarray, which reuses this exact single pass, running-best-so-far shape to track a running sum instead of a running minimum price.
+- Missing Number's sum and XOR tricks, which similarly replace tracking many individual values with one or two running summary numbers.
+- Best Time to Buy and Sell Stock II and III, which extend this same greedy, single pass family to allow more transactions.
+- Any "best pair" or "best difference" problem, where tracking a single running extremum in one pass usually replaces an O(n squared) pairwise comparison.
+
+## Summary:
+- Pattern: single pass tracking a running extremum, the lowest price seen so far, and comparing every new value against that one summary statistic instead of against every earlier value individually.
+- Core Idea: for a fixed sell day, only the single lowest price among all earlier days matters, so tracking a running minimum and comparing today's price against it, in one pass, finds the same answer a full pairwise comparison would.
+- Time: O(n squared) for the brute force, O(n) for the optimized version.
+- Space: O(1) for both versions.
+- Most Important Observation: a pairwise comparison problem can often collapse into a single running extremum when only the best earlier value, not every earlier value, actually matters.
+- Interview Difficulty: easy to write the brute force; recognizing that a single running minimum replaces the entire inner loop is what shows real understanding.
+- One line memory trick: track the running minimum price, compare today against it, keep the best profit seen.
