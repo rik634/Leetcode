@@ -2,6 +2,9 @@
 - An ugly number is a positive integer that is divisible by a, b, or c.
 - Given four integers n, a, b, and c, return the nth ugly number.
 
+### Logic:
+- binary search + inclusion-exclusion principle
+  
 ### solution:
 ```cpp
 class Solution {
